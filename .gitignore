@@ -1,0 +1,5 @@
+.venv/
+code/
+drafts/
+
+md2html.py
