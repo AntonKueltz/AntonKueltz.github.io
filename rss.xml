@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <atom:link href="https://antonkueltz.com/rss.xml" rel="self" type="application/rss+xml" />
+
+  <title>Anton Kueltz Posts</title>
+  <link>https://antonkueltz.com/</link>
+  <description>Posts about cryptography, hiking, climbing, music, and more.</description>
+  
+  <item>
+    <title>Diffie-Hellman Revisited: Small Subgroup Confinement</title>
+    <link>https://antonkueltz.com/posts/cryptopals-problem57.html</link>
+    <description>Breaking finite field Diffie Hellman with a poorly selected parameter set.</description>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Mt Si: The Black Canyon</title>
+    <link>https://antonkueltz.com/posts/black-canyon.html</link>
+    <description>A trip report on Mt Si's Black Canyon.</description>
+    <pubDate>Fri, 11 Sep 2026 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Project Euler 147: Rectangles in Cross-hatched Grids</title>
+    <link>https://antonkueltz.com/posts/project-euler-147.html</link>
+    <description>Solving Project Euler's problem 147 using dynamic programming.</description>
+    <pubDate>Thu, 05 Sep 2024 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Bandera Mountain</title>
+    <link>https://antonkueltz.com/posts/bandera-mountain.html</link>
+    <description>A trip report on hiking Bandera Mountain.</description>
+    <pubDate>Mon, 17 Jul 2023 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>More OCB2 Forgeries</title>
+    <link>https://antonkueltz.com/posts/more-ocb2-forgery.html</link>
+    <description>A follow-up on forgeries against OCB2 authenticated encryption.</description>
+    <pubDate>Wed, 10 May 2023 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Cryptopals Set 2: Block Crypto</title>
+    <link>https://antonkueltz.com/posts/cryptopals-set2.html</link>
+    <description>Working through Cryptopals Set 2, covering block cipher cryptography.</description>
+    <pubDate>Thu, 22 Dec 2022 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Cryptopals Set 1: Basics</title>
+    <link>https://antonkueltz.com/posts/cryptopals-set1.html</link>
+    <description>Working through Cryptopals Set 1, covering the basics.</description>
+    <pubDate>Wed, 26 Oct 2022 00:00:00 GMT</pubDate>
+  </item>
+
+  <item>
+    <title>Forging Tags for Data Encrypted in OCB2 Mode</title>
+    <link>https://antonkueltz.com/posts/forging-ocb2-tags.html</link>
+    <description>Forging authentication tags for data encrypted in OCB2 mode.</description>
+    <pubDate>Fri, 07 Oct 2022 00:00:00 GMT</pubDate>
+  </item>
+
+</channel>
+</rss>
