@@ -5,7 +5,8 @@ body {
 }
 
 pre {
-  background-color: #dfdfdf;
+  background-color: #282828;
+  color: #ebdbb2;
   border-radius: 5px;
   overflow-x: auto;
 }
