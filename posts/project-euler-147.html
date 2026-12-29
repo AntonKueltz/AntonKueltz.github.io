@@ -72,20 +72,19 @@ same grid). We also note that exactly one rectangle fits into a 1 x 1 grid. So f
 outline then.
   </p>
 
-  <pre><code>
-  def rectangles(width: int, height: int) -> int:
-      if width == 1 and height == 1:
-          return 1
-      
-      if width < height:
-          return rectangles(height, width)
-      
-      # compute rectangles only possible with additional width
-      new_rectangles = 0
-      # TODO
-      
-      return new_rectangles + rectangles(width-1, height)
-  </code></pre>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rectangles</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">width</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">height</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    
+    <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="n">height</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">rectangles</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+    
+    <span class="c1"># compute rectangles only possible with additional width</span>
+    <span class="n">new_rectangles</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1"># TODO</span>
+    
+    <span class="k">return</span> <span class="n">new_rectangles</span> <span class="o">+</span> <span class="n">rectangles</span><span class="p">(</span><span class="n">width</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+</pre></div>
 
   <p>
 We can now focus on how many new rectangles can be created when we add a new column to the grid.
@@ -108,12 +107,11 @@ be extended along the X axis to make new rectangles. This means the total number
 to the sides of the grid's broders is (1 + 2 + ... + Y) * X.
   </p>
 
-  <pre><code>
-  # 1 x height
-  new_rectangles = sum(range(1, height+1))
-  # width x height
-  new_rectangles *= width
-  </code></pre>
+<div class="highlight"><pre><span></span>    <span class="c1"># 1xheight</span>
+    <span class="n">new_rectangles</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+    <span class="c1"># widthxheight</span>
+    <span class="n">new_rectangles</span> <span class="o">*=</span> <span class="n">width</span>
+</pre></div>
 
   <p>
 The diagonal case is a bit more complicated. We start by building diagonal rectangles with their
@@ -165,13 +163,12 @@ once. This gives us enough rules to calculate the number of new diagonal squares
 column.
   </p>
 
-  <pre><code>
-  for i in range(1, height+1):
-      y = i
-      x = height * 2 - y
-      area = x * y - (0 if width > height else (y % 2))
-      new_rectangles += area if x == y else area * 2
-  </code></pre>
+<div class="highlight"><pre><span></span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">height</span><span class="o">*</span><span class="mi">2</span> <span class="o">-</span> <span class="n">y</span>
+        <span class="n">area</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">width</span> <span class="o">&gt;</span> <span class="n">height</span> <span class="k">else</span> <span class="p">(</span><span class="n">y</span> <span class="o">%</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">new_rectangles</span> <span class="o">+=</span> <span class="n">area</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">y</span> <span class="k">else</span> <span class="n">area</span><span class="o">*</span><span class="mi">2</span>
+</pre></div>
 
   <p>
 This is all we need in order to solve the problem. Note that the problem asks us to sum all the rectangles
@@ -180,50 +177,44 @@ to memoize the calls and deduplicate calls with the same width and height parame
 arrive at the following solution -
   </p>
 
-  <pre><code>
-  from functools import cache
-  from sys import argv
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">argv</span>
 
 
-  @cache
-  def rectangles(width: int, height: int) -> int:
-      if width == 1 and height == 1:
-          return 1
-      
-      # normalize so that width is always >= height
-      if width < height:
-          return rectangles(height, width)
-      
-      # compute rectangles only possible with additional width
-      
-      # 1 x height
-      new_rectangles = sum(range(1, height+1))
-      
-      # width x height
-      new_rectangles *= width
-      
-      # (w) x (l) cross hatched
-      for i in range(1, height+1):
-          y = i
-          x = height * 2 - y
-          area = x * y - (0 if width > height else (y % 2))
-          new_rectangles += area if x == y else area * 2
-      
-      return new_rectangles + rectangles(width-1, height)
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rectangles</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">width</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">height</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    
+    <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="n">height</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">rectangles</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+    
+    <span class="c1"># compute rectangles only possible with additional width</span>
+    <span class="c1"># 1xheight</span>
+    <span class="n">new_rectangles</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+    <span class="c1"># widthxheight</span>
+    <span class="n">new_rectangles</span> <span class="o">*=</span> <span class="n">width</span>
+    <span class="c1"># (w)x(l) cross hatched</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">height</span><span class="o">*</span><span class="mi">2</span> <span class="o">-</span> <span class="n">y</span>
+        <span class="n">area</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">width</span> <span class="o">&gt;</span> <span class="n">height</span> <span class="k">else</span> <span class="p">(</span><span class="n">y</span> <span class="o">%</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">new_rectangles</span> <span class="o">+=</span> <span class="n">area</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">y</span> <span class="k">else</span> <span class="n">area</span><span class="o">*</span><span class="mi">2</span>
+    
+    <span class="k">return</span> <span class="n">new_rectangles</span> <span class="o">+</span> <span class="n">rectangles</span><span class="p">(</span><span class="n">width</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
 
 
-  X = int(argv[1])
-  Y = int(argv[2])
-  total = 0
-  for x in range(1, X+1):
-      for y in range(1, Y+1):
-          total += rectangles(x, y)
-  print(total)
-  </code></pre>
+<span class="n">X</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Y</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">rectangles</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</pre></div>
 
 We can then verify the example provided in the problem description -
 
-  <pre><code>
-  $ python euler147.py 3 2     
-  72
-  </code></pre>
+<div class="highlight"><pre><span></span>$<span class="w"> </span>python<span class="w"> </span>euler147.py<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">2</span><span class="w">     </span>
+<span class="m">72</span>
+</pre></div>

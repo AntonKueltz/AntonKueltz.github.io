@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  
   <link rel="alternate" type="application/rss+xml" title="Anton Kueltz Posts" href="/rss.xml">
   <link rel="stylesheet" href="../styles.css">
 
@@ -14,10 +14,7 @@
 <body>
   <a href="../index.html">&larr; Posts</a>
   <h2 style="text-align: center;">Diffie-Hellman Revisited: Small Subgroup Confinement</h2>
-  <p style="text-align: center;"><em>
-    <a href="https://cryptopals.com/sets/8/challenges/57.txt">
-        Cryptopals Set 8 | Problem 57
-    </a></em></p>
+  <p style="text-align: center;"><em>Cryptopals Set 8 | Problem 57</em></p>
 
 
 
@@ -41,21 +38,20 @@ the range <code>[0, q-1]</code><sup id="fnref-2"><a href="#fn-2">[2]</a></sup>. 
 <code>B = g^b mod p</code>. Alice then computes <code>B^a mod p = g^(ba) mod p</code> and Bob computes
 <code>A^b mod p = g^(ab) mod p</code>, which are equivalent and constitute the shared secret. Note that
 <code>p</code>, <code>g</code> and <code>q</code> are publicly known. <code>A</code> and <code>B</code> should also be considered non-secret material.</p>
-  <pre><code>
-  from random import randint
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">randint</span>
 
-  class DH:
-      def __init__(self, g: int, p: int, q: int):
-          self.g = g
-          self.p = p
-          self.secret = randint(0, q-1)
-      
-      def public_key(self) -&gt; int:
-          return pow(self.g, self.secret, self.p)
-      
-      def shared_secret(self, other_public_key: int) -&gt; int:
-          return pow(other_public_key, self.secret, self.p)
-  </code></pre>
+<span class="k">class</span><span class="w"> </span><span class="nc">DH</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="n">g</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="n">p</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">q</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">public_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">shared_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other_public_key</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="n">other_public_key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">)</span>
+</pre></div>
 <p>If <code>q</code> is equivalent to <code>p-1</code> then <code>g</code> can generate every element in the multiplicative
 group of integers <code>mod p</code><sup id="fnref-3"><a href="#fn-3">[3]</a></sup>. If <code>q</code> is less than <code>p-1</code> then <code>g</code> generates
 a subgroup of the multiplicative group of integers <code>mod p</code>. This means that all elements
@@ -64,42 +60,39 @@ In fact, the subgroup will have exactly <code>q</code> elements.</p>
 <p>As an example, suppose <code>p = 7</code>. This means our multiplicative group <code>mod 7</code> is
 <code>{1,2,3,4,5,6}</code><sup id="fnref-4"><a href="#fn-4">[4]</a></sup>. We examine two generators, <code>g = 3</code> and <code>g = 2</code>. In the case of
 <code>g = 3</code> we have the following values that can be generated:</p>
-  <pre><code>
-  3^1 mod 7 = 3
-  3^2 mod 7 = 2
-  3^3 mod 7 = 6
-  3^4 mod 7 = 4
-  3^5 mod 7 = 5
-  3^6 mod 7 = 1
-  </code></pre>
+<div class="highlight"><pre><span></span><span class="mf">3</span><span class="o">^</span><span class="mf">1</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span>
+<span class="mf">3</span><span class="o">^</span><span class="mf">2</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span>
+<span class="mf">3</span><span class="o">^</span><span class="mf">3</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6</span>
+<span class="mf">3</span><span class="o">^</span><span class="mf">4</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span>
+<span class="mf">3</span><span class="o">^</span><span class="mf">5</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span>
+<span class="mf">3</span><span class="o">^</span><span class="mf">6</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span>
+</pre></div>
 <p>Once we hit <code>1</code> the sequence of values repeats. Note that <code>q = 6 = p-1</code> so <code>g = 3</code> generates
 the full multiplicative group <code>mod 7</code>. Let's take a look at <code>g = 2</code>:</p>
-  <pre><code>
-  2^1 mod 7 = 2
-  2^2 mod 7 = 4
-  2^3 mod 7 = 1
-  </code></pre>
+<div class="highlight"><pre><span></span><span class="mf">2</span><span class="o">^</span><span class="mf">1</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span>
+<span class="mf">2</span><span class="o">^</span><span class="mf">2</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span>
+<span class="mf">2</span><span class="o">^</span><span class="mf">3</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="mf">7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span>
+</pre></div>
 <p>In this case we have a subgroup <code>{1,2,4}</code> of size <code>q = 3</code> generated by <code>g = 2</code>. If you want to
 experiment a bit with changing <code>g</code> and <code>p</code> to see how the generated groups change you can use
 the code below:</p>
-  <pre><code>
-  from math import gcd
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">gcd</span>
 
-  def gen(g: int, p: int):
-      if gcd(g, p) != 1:
-          raise ValueError("g and p must be coprime")
+<span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">(</span><span class="n">g</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"g and p must be coprime"</span><span class="p">)</span>
 
-      g %= p
-      current_element = g
-      group = {g}
+    <span class="n">g</span> <span class="o">%=</span> <span class="n">p</span>
+    <span class="n">current_element</span> <span class="o">=</span> <span class="n">g</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">}</span>
 
-      while current_element != 1:
-          current_element = (current_element * g) % p
-          group.add(current_element)
-      
-      print(f"Generated group = {group}")
-      print(f"Group order = {len(group)}")
-  </code></pre>
+    <span class="k">while</span> <span class="n">current_element</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">current_element</span> <span class="o">=</span> <span class="p">(</span><span class="n">current_element</span> <span class="o">*</span> <span class="n">g</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">current_element</span><span class="p">)</span>
+    
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generated group = </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Group order = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
 <h3 id="attack-outline">Attack Outline</h3>
 <p>Suppose that we have a protocol where we establish a shared secret with Bob using DH. Bob then
 uses the shared secret, let's call it <code>k</code>, as the key for generating a tag using the HMAC
@@ -107,45 +100,43 @@ algorithm. He then sends us back the message <code>m</code> the HMAC was compute
 that message. We can then use our shared secret to recompute the tag from the message. This
 allows us to establish that we have derived the same shared secret via DH without actually
 sending the secret over the wire.</p>
-  <pre><code>
-  from hashlib import sha3_256
-  from hmac import HMAC
-  from math import ceil
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hashlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">sha3_256</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hmac</span><span class="w"> </span><span class="kn">import</span> <span class="n">HMAC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">ceil</span>
 
-  class Bob:
-      def __init__(self, dh: DH):
-          self.dh = dh
-      
-      def protocol(self, A: int) -&gt; tuple[bytes, bytes]:
-          k = self.dh.shared_secret(A)
-          m = b"crazy flamboyant for the rap enjoyment"
-          return mac(k, m)
+<span class="k">class</span><span class="w"> </span><span class="nc">Bob</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dh</span><span class="p">:</span> <span class="n">DH</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dh</span> <span class="o">=</span> <span class="n">dh</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">protocol</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">shared_secret</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"crazy flamboyant for the rap enjoyment"</span>
+        <span class="k">return</span> <span class="n">mac</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
 
-  def mac(k: int, m: bytes) -&gt; tuple[bytes, bytes]:
-      k_bytes = _int_to_bytes(k)
-      t = HMAC(k_bytes, m, sha3_256).digest()
-      return (m, t)
+<span class="k">def</span><span class="w"> </span><span class="nf">mac</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="n">k_bytes</span> <span class="o">=</span> <span class="n">_int_to_bytes</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">HMAC</span><span class="p">(</span><span class="n">k_bytes</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">sha3_256</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 
-  def _int_to_bytes(k: int) -&gt; bytes:
-      byte_size = ceil(k.bit_length() / 8)
-      return k.to_bytes(byte_size, byteorder="big")
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">_int_to_bytes</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">byte_size</span> <span class="o">=</span> <span class="n">ceil</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">k</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="n">byte_size</span><span class="p">,</span> <span class="n">byteorder</span><span class="o">=</span><span class="s2">"big"</span><span class="p">)</span>
+</pre></div>
 <p>Recall that <code>k = A^b mod p</code> where <code>A</code> is the value we sent Bob in DH and <code>b</code> is Bob's secret
 value. It is possible in principle to recover <code>b</code> from <code>(m, t)</code> alone. All we need to do is
 select a trial value <code>b'</code>, compute <code>k'</code> from it, and then use that to compute <code>(m, t')</code> and
 check if <code>t == t'</code>. If they are equal then we have recovered Bob's secret.</p>
-  <pre><code>
-  # the runtime of this is O(n) where n = size of the group generated by A (mod p)
-  def recover_partial_secret(A: int, p: int, m: bytes, t: bytes) -&gt; int:
-      b_candidate = 0
-      k = pow(A, b_candidate, p)
+<div class="highlight"><pre><span></span><span class="c1"># the runtime of this is O(n) where n = size of the group generated by A (mod p)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_partial_secret</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">b_candidate</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b_candidate</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
 
-      while mac(k, m) != (m, t):
-          b_candidate += 1
-          k = pow(A, b_candidate, p)
-      
-      return b_candidate
-  </code></pre>
+    <span class="k">while</span> <span class="n">mac</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">b_candidate</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b_candidate</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">b_candidate</span>
+</pre></div>
 <p>Usually this doesn't work because <code>q</code> is a very large number and <code>b</code> is in the range <code>[0, q-1]</code> so the computational complexity of brute forcing <code>b</code> is beyond modern hardware. But what if <code>q</code> was smaller? We control the value <code>A</code> that is exponentiated by <code>b</code>. What if we
 pick <code>A</code> such that it is in a small subgroup of order <code>r</code> that <em>is</em> small enough to brute
 force? While <code>b</code> is still in a large range, we note that <code>A^b = A^(b mod r) mod p</code> when A
@@ -157,102 +148,96 @@ explain, efficiently combine these residues to find the value of <code>b</code>.
 of assumptions to simplify our algorithm. The first is that <code>p</code> is prime (as is always the case
 in finite field DH). The second is that the order of the small subgroup is also prime<sup id="fnref-5"><a href="#fn-5">[5]</a></sup>. With these assumptions, we can find a generator <code>g</code> for a subgroup mod <code>p</code>
 of order <code>r</code> as follows.</p>
-  <pre><code>
-  from random import randint
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">randint</span>
 
-  def generator_for_prime_order(r: int, p: int) -&gt; int:
-      quotient, remainder = divmod(p-1, r)
-      
-      if remainder != 0:
-          raise ValueError("r must divide p-1 evenly")
+<span class="k">def</span><span class="w"> </span><span class="nf">generator_for_prime_order</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">quotient</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">remainder</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"r must divide p-1 evenly"</span><span class="p">)</span>
 
-      g = 1
-      while g == 1:
-          base = randint(2, p)
-          g = pow(base, quotient, p)
-      
-      return g
-  </code></pre>
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">g</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">quotient</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">g</span>
+</pre></div>
 <p>We can sanity check this by using the above function to get a generator and then passing that into
 <code>gen</code> to verify that the generated group has the expected order. In the example below I chose
 a prime <code>p = 213805068284015711499317585976785698439</code> where <code>p-1</code> has many small prime factors, such
 as <code>2</code> and <code>11</code>.</p>
-  <pre><code>
-  In [1]: p = 213805068284015711499317585976785698439
+<div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">213805068284015711499317585976785698439</span>
 
-  In [2]: generator_for_prime_order(2, p)
-  Out[2]: 213805068284015711499317585976785698438
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">generator_for_prime_order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="mi">213805068284015711499317585976785698438</span>
 
-  In [3]: gen(213805068284015711499317585976785698438, p)
-  Generated group = {1, 213805068284015711499317585976785698438}
-  Group order = 2
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">gen</span><span class="p">(</span><span class="mi">213805068284015711499317585976785698438</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">Generated</span> <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">213805068284015711499317585976785698438</span><span class="p">}</span>
+<span class="n">Group</span> <span class="n">order</span> <span class="o">=</span> <span class="mi">2</span>
 
-  In [4]: generator_for_prime_order(11, p)
-  Out[4]: 172688298635200804456358272893647959426
+<span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">generator_for_prime_order</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="mi">172688298635200804456358272893647959426</span>
 
-  In [5]: gen(172688298635200804456358272893647959426, p)
-  Generated group = {
-      1,
-      114313924126624421023355314422864464407,
-      42088317979469771369843435831493310509,
-      158052057595742800888737621965230343596,
-      4960179566542870140212017683612337426,
-      163005579791176722571832134134208489267,
-      178253737649802770985133790007018474291,
-      48125637134144004543912107768856378339,
-      158084267376638300263889684017296590058,
-      172688298635200804456358272893647959426,
-      29453341564736091253313551159700144875
-  }
-  Group order = 11
-  </code></pre>
+<span class="n">In</span> <span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="n">gen</span><span class="p">(</span><span class="mi">172688298635200804456358272893647959426</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">Generated</span> <span class="n">group</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span><span class="p">,</span>
+    <span class="mi">114313924126624421023355314422864464407</span><span class="p">,</span>
+    <span class="mi">42088317979469771369843435831493310509</span><span class="p">,</span>
+    <span class="mi">158052057595742800888737621965230343596</span><span class="p">,</span>
+    <span class="mi">4960179566542870140212017683612337426</span><span class="p">,</span>
+    <span class="mi">163005579791176722571832134134208489267</span><span class="p">,</span>
+    <span class="mi">178253737649802770985133790007018474291</span><span class="p">,</span>
+    <span class="mi">48125637134144004543912107768856378339</span><span class="p">,</span>
+    <span class="mi">158084267376638300263889684017296590058</span><span class="p">,</span>
+    <span class="mi">172688298635200804456358272893647959426</span><span class="p">,</span>
+    <span class="mi">29453341564736091253313551159700144875</span>
+<span class="p">}</span>
+<span class="n">Group</span> <span class="n">order</span> <span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">=</span> <span class="mi">11</span>
+</pre></div>
 <h3 id="constructing-the-full-attack">Constructing the Full Attack</h3>
 <p>We now have almost all the tools we need to launch a full secret key recovery attack. Let's use
 the following DH parameters -</p>
 <ul>
 <li><code>p = 213805068284015711499317585976785698439</code></li>
-<li><code>g = 11</code></li>
+<li><code>g = 2</code></li>
 <li><code>q = 213805068284015711499317585976785698438</code></li>
 </ul>
 <p>I haven't picked these at random. In fact, I have carefully selected <code>p</code> such that <code>p</code> is prime
-and <code>q = p-1</code> has many small prime factors.</p> Note that, for the
-parameters Bob uses, I have picked <code>g = 11</code>. This is a generator that <em>does</em> have order <code>q</code>.
-  <pre><code>
-  In [1]: from functools import reduce
+and <code>q = p-1</code> has many small prime factors.</p>
+<div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
 
-  In [2]: from operator import mul
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">mul</span>
 
-  In [3]: p = 213805068284015711499317585976785698439
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">213805068284015711499317585976785698439</span>
 
-  In [4]: q_factors = [2, 11, 41, 79, 97, 109, 127, 277, 349, 359, 389, 499, 653, 787, 821, 839, 937]
+<span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">q_factors</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">277</span><span class="p">,</span> <span class="mi">349</span><span class="p">,</span> <span class="mi">359</span><span class="p">,</span> <span class="mi">389</span><span class="p">,</span> <span class="mi">499</span><span class="p">,</span> <span class="mi">653</span><span class="p">,</span> <span class="mi">787</span><span class="p">,</span> <span class="mi">821</span><span class="p">,</span> <span class="mi">839</span><span class="p">,</span> <span class="mi">937</span><span class="p">]</span>
 
-  In [5]: p-1 == reduce(mul, q_factors)
-  Out[5]: True
-  </code></pre>
+<span class="n">In</span> <span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="n">p</span><span class="o">-</span><span class="mi">1</span> <span class="o">==</span> <span class="n">reduce</span><span class="p">(</span><span class="n">mul</span><span class="p">,</span> <span class="n">q_factors</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="kc">True</span>
+</pre></div>
 <p>Each of those prime factors is a small subgroup that we can force Bob into by sending him an <code>A</code>
 that is in the small subgroup when he runs <code>protocol</code>. We can find a suitable <code>A</code> by using
 <code>generator_for_prime_order</code>.</p>
-  <pre><code>
-  def recover_residue(bob: Bob, r: int) -&gt; int:
-      p = bob.dh.p
-      A = generator_for_prime_order(r, p)
-      m, t = bob.protocol(A)
-      partial = recover_partial_secret(A, p, m, t)
-      return partial
-  </code></pre>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">recover_residue</span><span class="p">(</span><span class="n">bob</span><span class="p">:</span> <span class="n">Bob</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">bob</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">p</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">generator_for_prime_order</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">bob</span><span class="o">.</span><span class="n">protocol</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">partial</span> <span class="o">=</span> <span class="n">recover_partial_secret</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">partial</span>
+</pre></div>
 <p>We now know the value of Bob's secret mod <code>r</code>. We can sanity check this by computing Bob's actual
 secret mod <code>r</code> and comparing it against the residue we recover.</p>
-  <pre><code>
-  In [1]: dh = DH(2, p, p-1)
+<div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">dh</span> <span class="o">=</span> <span class="n">DH</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
-  In [2]: bob = Bob(dh)
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">bob</span> <span class="o">=</span> <span class="n">Bob</span><span class="p">(</span><span class="n">dh</span><span class="p">)</span>
 
-  In [3]: recover_residue(bob, 11)
-  Out[3]: 9
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">recover_residue</span><span class="p">(</span><span class="n">bob</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="mi">9</span>
 
-  In [4]: bob.dh.secret % 11
-  Out[4]: 9
-  </code></pre>
+<span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">bob</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">secret</span> <span class="o">%</span> <span class="mi">11</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="mi">9</span>
+</pre></div>
 <p>Okay, that's great, but what do we do with all these residues that we have that are much smaller
 than the keyspace for Bob's actual secret? Allow me to introduce you to the
 <a href="https://en.wikipedia.org/wiki/Chinese_remainder_theorem">Chinese Remainder Theorem (CRT)</a>. The gist
@@ -262,83 +247,81 @@ then you can use the congruences to recover <code>x mod N</code>. In our case <c
 factors of <code>N</code> are the orders of all the small subgroups. The congruences are all of the
 residues we have recovered in those small subgroups. The moduli are trivially pairwise coprime
 as the moduli are all prime.</p>
-  <pre><code>
-  from dataclasses import dataclass
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
-  @dataclass
-  class Congruence:
-      x: int
-      m: int
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Congruence</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">m</span><span class="p">:</span> <span class="nb">int</span>
 
-  def crt(cs: list[Congruence]) -&gt; int:
-      if len(cs) == 1:
-          return cs[0].x
+<span class="k">def</span><span class="w"> </span><span class="nf">crt</span><span class="p">(</span><span class="n">cs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Congruence</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span>
 
-      x, m = cs[0].x, cs[0].m
+    <span class="n">x</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">m</span>
 
-      for i in range(1, len(cs)):
-          u, v, d = extended_gcd(m, cs[i].m)
-          if d &gt; 1:
-              raise ValueError(f'{m} and {cs[i].m} are not coprime')
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cs</span><span class="p">)):</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">extended_gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s1"> and </span><span class="si">{</span><span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span><span class="si">}</span><span class="s1"> are not coprime'</span><span class="p">)</span>
 
-          x = u * m * cs[i].x + v * cs[i].m * x
-          m = m * cs[i].m
-          x = x % m
+        <span class="n">x</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">m</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="n">x</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">%</span> <span class="n">m</span>
 
-          if x &lt; 0:
-              x += m
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">+=</span> <span class="n">m</span>
 
-      return x
+    <span class="k">return</span> <span class="n">x</span>
 
-  def extended_gcd(a: int, b: int) -&gt; tuple[int, int, int]:
-      u, d = 1, a
-      if b == 0:
-          return u, 0, d
+<span class="k">def</span><span class="w"> </span><span class="nf">extended_gcd</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">d</span>
 
-      v1, v3 = 0, b
+    <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span>
 
-      while v3 != 0:
-          q, t3 = d // v3, d % v3
-          t1 = u - q*v1
-          u, d, v1, v3 = v1, v3, t1, t3
+    <span class="k">while</span> <span class="n">v3</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">t3</span> <span class="o">=</span> <span class="n">d</span> <span class="o">//</span> <span class="n">v3</span><span class="p">,</span> <span class="n">d</span> <span class="o">%</span> <span class="n">v3</span>
+        <span class="n">t1</span> <span class="o">=</span> <span class="n">u</span> <span class="o">-</span> <span class="n">q</span><span class="o">*</span><span class="n">v1</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span> <span class="o">=</span> <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">t3</span>
 
-      return u, (d - a * u) // b, d
-  </code></pre>
-<p>We can now take all of our residues to perform a full key recovery.</p>
-  <pre><code>
-  def dh_small_subgroup():
-      p = 213805068284015711499317585976785698439
-      g = 11
-      q = p - 1
+    <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span> <span class="o">//</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span>
+</pre></div>
+<p>We can now take all of our residues to perform a full key recovery. Note that, for the
+parameters Bob uses, I have picked <code>g = 11</code>. This is a generator that <em>does</em> have order <code>q</code>.</p>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dh_small_subgroup</span><span class="p">():</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="mi">213805068284015711499317585976785698439</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span>
 
-      dh = DH(g, p, q)
-      bob = Bob(dh)
+    <span class="n">dh</span> <span class="o">=</span> <span class="n">DH</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+    <span class="n">bob</span> <span class="o">=</span> <span class="n">Bob</span><span class="p">(</span><span class="n">dh</span><span class="p">)</span>
 
-      rs = [
-          2, 11, 41, 79, 97, 109, 127, 277, 349, 
-          359, 389, 499, 653, 787, 821, 839, 937
-      ]
-      recovered = recover_key(bob, rs)
+    <span class="n">rs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">277</span><span class="p">,</span> <span class="mi">349</span><span class="p">,</span> 
+        <span class="mi">359</span><span class="p">,</span> <span class="mi">389</span><span class="p">,</span> <span class="mi">499</span><span class="p">,</span> <span class="mi">653</span><span class="p">,</span> <span class="mi">787</span><span class="p">,</span> <span class="mi">821</span><span class="p">,</span> <span class="mi">839</span><span class="p">,</span> <span class="mi">937</span>
+    <span class="p">]</span>
+    <span class="n">recovered</span> <span class="o">=</span> <span class="n">recover_key</span><span class="p">(</span><span class="n">bob</span><span class="p">,</span> <span class="n">rs</span><span class="p">)</span>
 
-      print(f"Recovered = {recovered}")
-      print(f"Matches Bob's actual key = {bob.dh.secret == recovered}")
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recovered = </span><span class="si">{</span><span class="n">recovered</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Matches Bob's actual key = </span><span class="si">{</span><span class="n">bob</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">secret</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">recovered</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-  def recover_key(bob: Bob, rs: list[int]) -&gt; int:
-      congruences: list[Congruence] = []
-      
-      for r in rs:
-          residue = recover_residue(bob, r)
-          congruence = Congruence(x=residue, m=r)
-          congruences.append(congruence)
-      
-      return crt(congruences)
-  </code></pre>
-  <pre><code>
-  In [1] dh_small_subgroup()
-  Recovered = 168822618882275023570782651995175611167
-  Matches Bob's actual key = True
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_key</span><span class="p">(</span><span class="n">bob</span><span class="p">:</span> <span class="n">Bob</span><span class="p">,</span> <span class="n">rs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">congruences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Congruence</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rs</span><span class="p">:</span>
+        <span class="n">residue</span> <span class="o">=</span> <span class="n">recover_residue</span><span class="p">(</span><span class="n">bob</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+        <span class="n">congruence</span> <span class="o">=</span> <span class="n">Congruence</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">residue</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">congruences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">congruence</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">crt</span><span class="p">(</span><span class="n">congruences</span><span class="p">)</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="n">dh_small_subgroup</span><span class="p">()</span>
+<span class="n">Recovered</span> <span class="o">=</span> <span class="mi">168822618882275023570782651995175611167</span>
+<span class="n">Matches</span> <span class="n">Bob</span><span class="s1">'s actual key = True</span>
+</pre></div>
 <p>Extending the attack to work with the cryptopals parameters is trivial. Plug in the provided
 values for <code>p</code>, <code>g</code> and <code>q</code> when initializing <code>DH</code> in <code>dh_small_subgroup</code>. For <code>rs</code>, factor
 <code>(p-1) / q</code> into small non-repeating primes until the product of all of your factors is greater
@@ -366,173 +349,172 @@ recover key residues. <code>p</code>s that have this property are called &quot;s
 If <code>p</code> is sufficiently large, this means that a small subgroup confinement attack can recover
 exactly one bit of information via the subgroup of order <code>2</code>.</p>
 <h3 id="appendix">Appendix: Full Code</h3>
-  <pre><code>
-  from dataclasses import dataclass
-  from hashlib import sha3_256
-  from hmac import HMAC
-  from math import ceil, gcd
-  from random import randint
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hashlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">sha3_256</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hmac</span><span class="w"> </span><span class="kn">import</span> <span class="n">HMAC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">ceil</span><span class="p">,</span> <span class="n">gcd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">randint</span>
 
 
-  class DH:
-      def __init__(self, g: int, p: int, q: int):
-          self.g = g
-          self.p = p
-          self.secret = randint(0, q-1)
-      
-      def public_key(self) -&gt; int:
-          return pow(self.g, self.secret, self.p)
-      
-      def shared_secret(self, other_public_key: int) -&gt; int:
-          return pow(other_public_key, self.secret, self.p)
-      
+<span class="k">class</span><span class="w"> </span><span class="nc">DH</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="n">g</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="n">p</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">secret</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">q</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">public_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">shared_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other_public_key</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="n">other_public_key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">secret</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">)</span>
+    
 
-  class Bob:
-      def __init__(self, dh: DH):
-          self.dh = dh
-      
-      def protocol(self, A: int) -&gt; tuple[bytes, bytes]:
-          k = self.dh.shared_secret(A)
-          m = b"crazy flamboyant for the rap enjoyment"
-          return mac(k, m)
-
-
-  @dataclass
-  class Congruence:
-      x: int
-      m: int
+<span class="k">class</span><span class="w"> </span><span class="nc">Bob</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dh</span><span class="p">:</span> <span class="n">DH</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dh</span> <span class="o">=</span> <span class="n">dh</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">protocol</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">shared_secret</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"crazy flamboyant for the rap enjoyment"</span>
+        <span class="k">return</span> <span class="n">mac</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
 
 
-  def dh_small_subgroup():
-      p = 213805068284015711499317585976785698439
-      g = 11
-      q = p - 1
-
-      dh = DH(g, p, q)
-      bob = Bob(dh)
-
-      rs = [
-          2, 11, 41, 79, 97, 109, 127, 277, 349, 
-          359, 389, 499, 653, 787, 821, 839, 937
-      ]
-      recovered = recover_key(bob, rs)
-
-      print(f"Recovered = {recovered}")
-      print(f"Matches Bob's actual key = {bob.dh.secret == recovered}")
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Congruence</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">m</span><span class="p">:</span> <span class="nb">int</span>
 
 
-  def recover_key(bob: Bob, rs: list[int]) -&gt; int:
-      congruences: list[Congruence] = []
-      
-      for r in rs:
-          residue = recover_residue(bob, r)
-          congruence = Congruence(x=residue, m=r)
-          congruences.append(congruence)
-      
-      return crt(congruences)
+<span class="k">def</span><span class="w"> </span><span class="nf">dh_small_subgroup</span><span class="p">():</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="mi">213805068284015711499317585976785698439</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span>
+
+    <span class="n">dh</span> <span class="o">=</span> <span class="n">DH</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+    <span class="n">bob</span> <span class="o">=</span> <span class="n">Bob</span><span class="p">(</span><span class="n">dh</span><span class="p">)</span>
+
+    <span class="n">rs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">277</span><span class="p">,</span> <span class="mi">349</span><span class="p">,</span> 
+        <span class="mi">359</span><span class="p">,</span> <span class="mi">389</span><span class="p">,</span> <span class="mi">499</span><span class="p">,</span> <span class="mi">653</span><span class="p">,</span> <span class="mi">787</span><span class="p">,</span> <span class="mi">821</span><span class="p">,</span> <span class="mi">839</span><span class="p">,</span> <span class="mi">937</span>
+    <span class="p">]</span>
+    <span class="n">recovered</span> <span class="o">=</span> <span class="n">recover_key</span><span class="p">(</span><span class="n">bob</span><span class="p">,</span> <span class="n">rs</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recovered = </span><span class="si">{</span><span class="n">recovered</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Matches Bob's actual key = </span><span class="si">{</span><span class="n">bob</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">secret</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">recovered</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-  def recover_residue(bob: Bob, r: int) -&gt; int:
-      p = bob.dh.p
-      A = generator_for_prime_order(r, p)
-      m, t = bob.protocol(A)
-      partial = recover_partial_secret(A, p, m, t)
-      return partial
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_key</span><span class="p">(</span><span class="n">bob</span><span class="p">:</span> <span class="n">Bob</span><span class="p">,</span> <span class="n">rs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">congruences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Congruence</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rs</span><span class="p">:</span>
+        <span class="n">residue</span> <span class="o">=</span> <span class="n">recover_residue</span><span class="p">(</span><span class="n">bob</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+        <span class="n">congruence</span> <span class="o">=</span> <span class="n">Congruence</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">residue</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">congruences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">congruence</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">crt</span><span class="p">(</span><span class="n">congruences</span><span class="p">)</span>
 
 
-  def recover_partial_secret(A: int, p: int, m: bytes, t: bytes) -&gt; int:
-      b_candidate = 0
-      k = pow(A, b_candidate, p)
-
-      while mac(k, m) != (m, t):
-          b_candidate += 1
-          k = pow(A, b_candidate, p)
-      
-      return b_candidate
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_residue</span><span class="p">(</span><span class="n">bob</span><span class="p">:</span> <span class="n">Bob</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">bob</span><span class="o">.</span><span class="n">dh</span><span class="o">.</span><span class="n">p</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">generator_for_prime_order</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">bob</span><span class="o">.</span><span class="n">protocol</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">partial</span> <span class="o">=</span> <span class="n">recover_partial_secret</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">partial</span>
 
 
-  def mac(k: int, m: bytes) -&gt; tuple[bytes, bytes]:
-      k_bytes = _int_to_bytes(k)
-      t = HMAC(k_bytes, m, sha3_256).digest()
+<span class="k">def</span><span class="w"> </span><span class="nf">recover_partial_secret</span><span class="p">(</span><span class="n">A</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">b_candidate</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b_candidate</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
 
-      return (m, t)
-
-
-  def gen(g: int, p: int):
-      if gcd(g, p) != 1:
-          raise ValueError("g and p must be coprime")
-
-      g %= p
-      current_element = g
-      group = {g}
-
-      while current_element != 1:
-          current_element = (current_element * g) % p
-          group.add(current_element)
-      
-      print(f"Generated group = {group}")
-      print(f"Group order = {len(group)}")
+    <span class="k">while</span> <span class="n">mac</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">b_candidate</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b_candidate</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">b_candidate</span>
 
 
-  def generator_for_prime_order(r: int, p: int) -&gt; int:
-      quotient, remainder = divmod(p-1, r)
-      
-      if remainder != 0:
-          raise ValueError("r must divide p-1 evenly")
+<span class="k">def</span><span class="w"> </span><span class="nf">mac</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="n">k_bytes</span> <span class="o">=</span> <span class="n">_int_to_bytes</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">HMAC</span><span class="p">(</span><span class="n">k_bytes</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">sha3_256</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
 
-      g = 1
-      
-      while g == 1:
-          base = randint(2, p)
-          g = pow(base, quotient, p)
-      
-      return g
+    <span class="k">return</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 
 
-  def crt(cs: list[Congruence]) -&gt; int:
-      if len(cs) == 1:
-          return cs[0].x
+<span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">(</span><span class="n">g</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"g and p must be coprime"</span><span class="p">)</span>
 
-      x, m = cs[0].x, cs[0].m
+    <span class="n">g</span> <span class="o">%=</span> <span class="n">p</span>
+    <span class="n">current_element</span> <span class="o">=</span> <span class="n">g</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">}</span>
 
-      for i in range(1, len(cs)):
-          u, v, d = extended_gcd(m, cs[i].m)
-          if d &gt; 1:
-              raise ValueError(f'{m} and {cs[i].m} are not coprime')
-
-          x = u * m * cs[i].x + v * cs[i].m * x
-          m = m * cs[i].m
-          x = x % m
-
-          if x &lt; 0:
-              x += m
-
-      return x
+    <span class="k">while</span> <span class="n">current_element</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">current_element</span> <span class="o">=</span> <span class="p">(</span><span class="n">current_element</span> <span class="o">*</span> <span class="n">g</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">current_element</span><span class="p">)</span>
+    
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generated group = </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Group order = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-  def extended_gcd(a: int, b: int) -&gt; tuple[int, int, int]:
-      u, d = 1, a
-      if b == 0:
-          return u, 0, d
+<span class="k">def</span><span class="w"> </span><span class="nf">generator_for_prime_order</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">quotient</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">remainder</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"r must divide p-1 evenly"</span><span class="p">)</span>
 
-      v1, v3 = 0, b
-
-      while v3 != 0:
-          q, t3 = d // v3, d % v3
-          t1 = u - q*v1
-          u, d, v1, v3 = v1, v3, t1, t3
-
-      return u, (d - a * u) // b, d
-
-
-  def _int_to_bytes(k: int) -&gt; bytes:
-      byte_size = ceil(k.bit_length() / 8)
-      return k.to_bytes(byte_size, byteorder="big")
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">1</span>
+    
+    <span class="k">while</span> <span class="n">g</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">quotient</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">g</span>
 
 
-  if __name__ == "__main__":
-      dh_small_subgroup()
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">crt</span><span class="p">(</span><span class="n">cs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Congruence</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span>
+
+    <span class="n">x</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">cs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">m</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cs</span><span class="p">)):</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">extended_gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s1"> and </span><span class="si">{</span><span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span><span class="si">}</span><span class="s1"> are not coprime'</span><span class="p">)</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">m</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span> <span class="o">*</span> <span class="n">x</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">cs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">m</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">%</span> <span class="n">m</span>
+
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">+=</span> <span class="n">m</span>
+
+    <span class="k">return</span> <span class="n">x</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extended_gcd</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">d</span>
+
+    <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span>
+
+    <span class="k">while</span> <span class="n">v3</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">t3</span> <span class="o">=</span> <span class="n">d</span> <span class="o">//</span> <span class="n">v3</span><span class="p">,</span> <span class="n">d</span> <span class="o">%</span> <span class="n">v3</span>
+        <span class="n">t1</span> <span class="o">=</span> <span class="n">u</span> <span class="o">-</span> <span class="n">q</span><span class="o">*</span><span class="n">v1</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span> <span class="o">=</span> <span class="n">v1</span><span class="p">,</span> <span class="n">v3</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">t3</span>
+
+    <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span> <span class="o">//</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_int_to_bytes</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">byte_size</span> <span class="o">=</span> <span class="n">ceil</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">k</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="n">byte_size</span><span class="p">,</span> <span class="n">byteorder</span><span class="o">=</span><span class="s2">"big"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">dh_small_subgroup</span><span class="p">()</span>
+</pre></div>
 <hr>
 <section class="footnotes">
 <ol>

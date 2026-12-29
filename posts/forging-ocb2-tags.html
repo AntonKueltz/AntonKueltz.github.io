@@ -72,19 +72,18 @@
     128 bits long.
   </p>
 
-  <pre><code>
-  from struct import pack
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">struct</span><span class="w"> </span><span class="kn">import</span> <span class="n">pack</span>
 
-  BLOCKSIZE = 16  # bytes
+<span class="n">BLOCKSIZE</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># bytes</span>
 
 
-  def encode_length(datalen: int) -> bytes:
-      encoded = b''
-      while datalen > 0:
-          encoded += pack('B', datalen % 0x100)
-          datalen //= 0x100
-      return b'\x00' * (BLOCKSIZE - len(encoded)) + encoded
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">encode_length</span><span class="p">(</span><span class="n">datalen</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">encoded</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span>
+    <span class="k">while</span> <span class="n">datalen</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">encoded</span> <span class="o">+=</span> <span class="n">pack</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">datalen</span> <span class="o">%</span> <span class="mh">0x100</span><span class="p">)</span>
+        <span class="n">datalen</span> <span class="o">//=</span> <span class="mh">0x100</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00</span><span class="s1">'</span> <span class="o">*</span> <span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded</span><span class="p">))</span> <span class="o">+</span> <span class="n">encoded</span>
+</pre></div>
 
   <p>
     We are now ready to generate our inputs to the encryption function. Note that we do not
@@ -93,16 +92,15 @@
     we use an empty byte sequence.
   </p>
 
-  <pre><code>
-  from os import urandom
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">urandom</span>
 
-  BLOCKSIZE = 16  # bytes
+<span class="n">BLOCKSIZE</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># bytes</span>
 
 
-  def generate_inputs() -> tuple[bytes, bytes]:
-    m = encode_length(BLOCKSIZE * 8) + urandom(BLOCKSIZE)
-    return m, b''
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_inputs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+  <span class="n">m</span> <span class="o">=</span> <span class="n">encode_length</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span> <span class="o">+</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+  <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span>
+</pre></div>
 
   <p>
     Now we need an encryption oracle that will encrypt our inputs and return the corresponding
@@ -111,33 +109,32 @@
     and defer to <a href="https://github.com/kravietz/pyOCB">pyOCB</a> for the heavy lifting.
   </p>
 
-  <pre><code>
-  from os import urandom
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">urandom</span>
 
-  from ocb.aes import AES
-  from ocb import OCB
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocb.aes</span><span class="w"> </span><span class="kn">import</span> <span class="n">AES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocb</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCB</span>
 
-  BLOCKSIZE = 16  # bytes
+<span class="n">BLOCKSIZE</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># bytes</span>
 
 
-  class Oracle:
-      def __init__(self):
-          self.n = urandom(BLOCKSIZE)
-          self.k = urandom(BLOCKSIZE)
-          
-          aes = AES(BLOCKSIZE * 8)  # to bits
-          self.ocb = OCB(aes)
-      
-      def encrypt(self, m: bytes, a: bytes) -> tuple[bytes, bytes]:
-          self.ocb.setKey(self.k)
-          self.ocb.setNonce(self.n)
-          return self.ocb.encrypt(m, a)
-      
-      def decrypt(self, a: bytes, c: bytes, t: bytes) -> tuple[bool, bytes]:
-          self.ocb.setKey(self.k)
-          self.ocb.setNonce(self.n)
-          return self.ocb.decrypt(a, c, t)
-  </code></pre>
+<span class="k">class</span><span class="w"> </span><span class="nc">Oracle</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+        
+        <span class="n">aes</span> <span class="o">=</span> <span class="n">AES</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>  <span class="c1"># to bits</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span> <span class="o">=</span> <span class="n">OCB</span><span class="p">(</span><span class="n">aes</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">encrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setKey</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setNonce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">decrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setKey</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setNonce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+</pre></div>
 
   <h3>The Forgery</h3>
 
@@ -150,19 +147,18 @@
     <li>T' = M[1] XOR C[1]</li>
   </ul>
 
-  <pre><code>
-  BLOCKSIZE = 16  # bytes
+<div class="highlight"><pre><span></span><span class="n">BLOCKSIZE</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># bytes</span>
 
 
-  def xor(buf1: bytes, buf2: bytes) -> bytes:
-      return bytes([b1 ^ b2 for (b1, b2) in zip(buf1, buf2)])
+<span class="k">def</span><span class="w"> </span><span class="nf">xor</span><span class="p">(</span><span class="n">buf1</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">buf2</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">b1</span> <span class="o">^</span> <span class="n">b2</span> <span class="k">for</span> <span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">buf1</span><span class="p">,</span> <span class="n">buf2</span><span class="p">)])</span>
 
 
-  def generate_forgery(m: bytes, c: bytes) -> tuple[bytes, bytes]:
-      c_ = xor(c[:BLOCKSIZE], encode_length(BLOCKSIZE * 8))
-      t_ = xor(m[BLOCKSIZE:], c[BLOCKSIZE:])
-      return t_, c_
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_forgery</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="n">c_</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">c</span><span class="p">[:</span><span class="n">BLOCKSIZE</span><span class="p">],</span> <span class="n">encode_length</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">))</span>
+    <span class="n">t_</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="n">BLOCKSIZE</span><span class="p">:],</span> <span class="n">c</span><span class="p">[</span><span class="n">BLOCKSIZE</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="n">t_</span><span class="p">,</span> <span class="n">c_</span>
+</pre></div>
 
   <p>
     Putting this all together we now have our attack. If you'd like to run this code on your
@@ -173,103 +169,102 @@
     has all the gory details. An example run is included below.
   </p>
 
-  <pre>
-  $ python ocb-forger.py
-  Generated chosen plaintext:
-  b'00000000000000000000000000000080de87e1ecb61dca46cce6c7dc37e934ab'
+<div class="highlight"><pre><span></span>$<span class="w"> </span>python<span class="w"> </span>ocb-forger.py
+Generated<span class="w"> </span>chosen<span class="w"> </span>plaintext:
+b<span class="s1">'00000000000000000000000000000080de87e1ecb61dca46cce6c7dc37e934ab'</span>
 
-  Encryption Oracle returned -
-  Ciphertext: b'0dc49ff029a23e891692a64d1952f9dc5d2dea47cafa3586d9793a3b2a79122d'
-  Tag: b'094c29765d05986e2db6051136c634d6'
+Encryption<span class="w"> </span>Oracle<span class="w"> </span>returned<span class="w"> </span>-
+Ciphertext:<span class="w"> </span>b<span class="s1">'0dc49ff029a23e891692a64d1952f9dc5d2dea47cafa3586d9793a3b2a79122d'</span>
+Tag:<span class="w"> </span>b<span class="s1">'094c29765d05986e2db6051136c634d6'</span>
 
-  Forgery -
-  Ciphertext: b'0dc49ff029a23e891692a64d1952f95c'
-  Tag: b'83aa0bab7ce7ffc0159ffde71d902686'
+Forgery<span class="w"> </span>-
+Ciphertext:<span class="w"> </span>b<span class="s1">'0dc49ff029a23e891692a64d1952f95c'</span>
+Tag:<span class="w"> </span>b<span class="s1">'83aa0bab7ce7ffc0159ffde71d902686'</span>
 
-  Forged tag is valid: True
-  </pre>
+Forged<span class="w"> </span>tag<span class="w"> </span>is<span class="w"> </span>valid:<span class="w"> </span>True
+</pre></div>
 
   <h3>Full Implementation</h3>
 
-  <pre><code>
-  from binascii import hexlify
-  from os import urandom
-  from struct import pack
+  <div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">binascii</span><span class="w"> </span><span class="kn">import</span> <span class="n">hexlify</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">urandom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">struct</span><span class="w"> </span><span class="kn">import</span> <span class="n">pack</span>
 
-  from ocb.aes import AES
-  from ocb import OCB
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocb.aes</span><span class="w"> </span><span class="kn">import</span> <span class="n">AES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocb</span><span class="w"> </span><span class="kn">import</span> <span class="n">OCB</span>
 
-  BLOCKSIZE = 16  # bytes
-
-
-  class Oracle:
-      def __init__(self):
-          self.n = urandom(BLOCKSIZE)
-          self.k = urandom(BLOCKSIZE)
-          
-          aes = AES(BLOCKSIZE * 8)  # to bits
-          self.ocb = OCB(aes)
-      
-      def encrypt(self, m: bytes, a: bytes) -> tuple[bytes, bytes]:
-          self.ocb.setKey(self.k)
-          self.ocb.setNonce(self.n)
-          return self.ocb.encrypt(m, a)
-      
-      def decrypt(self, a: bytes, c: bytes, t: bytes) -> tuple[bool, bytes]:
-          self.ocb.setKey(self.k)
-          self.ocb.setNonce(self.n)
-          return self.ocb.decrypt(a, c, t)
+<span class="n">BLOCKSIZE</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># bytes</span>
 
 
-  def encode_length(datalen: int) -> bytes:
-      encoded = b''
-      while datalen > 0:
-          encoded += pack('B', datalen % 0x100)
-          datalen //= 0x100
-      return b'\x00' * (BLOCKSIZE - len(encoded)) + encoded
+<span class="k">class</span><span class="w"> </span><span class="nc">Oracle</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+        
+        <span class="n">aes</span> <span class="o">=</span> <span class="n">AES</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>  <span class="c1"># to bits</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span> <span class="o">=</span> <span class="n">OCB</span><span class="p">(</span><span class="n">aes</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">encrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setKey</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setNonce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">decrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setKey</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">setNonce</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ocb</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 
 
-  def generate_inputs() -> tuple[bytes, bytes]:
-      m = encode_length(BLOCKSIZE * 8) + urandom(BLOCKSIZE)
-      return m, b''
+<span class="k">def</span><span class="w"> </span><span class="nf">encode_length</span><span class="p">(</span><span class="n">datalen</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">encoded</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span>
+    <span class="k">while</span> <span class="n">datalen</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">encoded</span> <span class="o">+=</span> <span class="n">pack</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">datalen</span> <span class="o">%</span> <span class="mh">0x100</span><span class="p">)</span>
+        <span class="n">datalen</span> <span class="o">//=</span> <span class="mh">0x100</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00</span><span class="s1">'</span> <span class="o">*</span> <span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoded</span><span class="p">))</span> <span class="o">+</span> <span class="n">encoded</span>
 
 
-  def xor(buf1: bytes, buf2: bytes) -> bytes:
-      return bytes([b1 ^ b2 for (b1, b2) in zip(buf1, buf2)])
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_inputs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">encode_length</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span> <span class="o">+</span> <span class="n">urandom</span><span class="p">(</span><span class="n">BLOCKSIZE</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span>
 
 
-  def generate_forgery(m: bytes, c: bytes) -> tuple[bytes, bytes]:
-      c_ = xor(c[:BLOCKSIZE], encode_length(BLOCKSIZE * 8))
-      t_ = xor(m[BLOCKSIZE:], c[BLOCKSIZE:])
-      return t_, c_
+<span class="k">def</span><span class="w"> </span><span class="nf">xor</span><span class="p">(</span><span class="n">buf1</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">buf2</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">b1</span> <span class="o">^</span> <span class="n">b2</span> <span class="k">for</span> <span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">buf1</span><span class="p">,</span> <span class="n">buf2</span><span class="p">)])</span>
 
 
-  def forge_tag():
-      m, a = generate_inputs()
-      print(f'Generated chosen plaintext:\n{hexlify(m)}\n')
-
-      oracle = Oracle()
-      t, c = oracle.encrypt(m, a)
-      print(
-          f'Encryption Oracle returned -\n'
-          f'Ciphertext: {hexlify(c)}\n'
-          f'Tag: {hexlify(t)}\n'
-      )
-
-      t_, c_ = generate_forgery(m, c)
-      print(
-          f'Forgery -\n'
-          f'Ciphertext: {hexlify(c_)}\n'
-          f'Tag: {hexlify(t_)}\n'
-      )
-
-      valid, m_ = oracle.decrypt(a, c_, t_)
-      print(f'Forged tag is valid: {valid}')
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_forgery</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="n">c_</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">c</span><span class="p">[:</span><span class="n">BLOCKSIZE</span><span class="p">],</span> <span class="n">encode_length</span><span class="p">(</span><span class="n">BLOCKSIZE</span> <span class="o">*</span> <span class="mi">8</span><span class="p">))</span>
+    <span class="n">t_</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="n">BLOCKSIZE</span><span class="p">:],</span> <span class="n">c</span><span class="p">[</span><span class="n">BLOCKSIZE</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="n">t_</span><span class="p">,</span> <span class="n">c_</span>
 
 
-  if __name__ == '__main__':
-      forge_tag()
-  </code></pre>
+<span class="k">def</span><span class="w"> </span><span class="nf">forge_tag</span><span class="p">():</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">generate_inputs</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Generated chosen plaintext:</span><span class="se">\n</span><span class="si">{</span><span class="n">hexlify</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="n">oracle</span> <span class="o">=</span> <span class="n">Oracle</span><span class="p">()</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">oracle</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'Encryption Oracle returned -</span><span class="se">\n</span><span class="s1">'</span>
+        <span class="sa">f</span><span class="s1">'Ciphertext: </span><span class="si">{</span><span class="n">hexlify</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
+        <span class="sa">f</span><span class="s1">'Tag: </span><span class="si">{</span><span class="n">hexlify</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
+    <span class="p">)</span>
+
+    <span class="n">t_</span><span class="p">,</span> <span class="n">c_</span> <span class="o">=</span> <span class="n">generate_forgery</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'Forgery -</span><span class="se">\n</span><span class="s1">'</span>
+        <span class="sa">f</span><span class="s1">'Ciphertext: </span><span class="si">{</span><span class="n">hexlify</span><span class="p">(</span><span class="n">c_</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
+        <span class="sa">f</span><span class="s1">'Tag: </span><span class="si">{</span><span class="n">hexlify</span><span class="p">(</span><span class="n">t_</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span>
+    <span class="p">)</span>
+
+    <span class="n">valid</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">oracle</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">c_</span><span class="p">,</span> <span class="n">t_</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Forged tag is valid: </span><span class="si">{</span><span class="n">valid</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">forge_tag</span><span class="p">()</span>
+</pre></div>
+ 
 </main>
 
 </body>
